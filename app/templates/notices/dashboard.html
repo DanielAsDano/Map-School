@@ -1,0 +1,83 @@
+{% extends "layout_sidebar.html" %}
+{% block title %}Dashboard — MapSchool{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="bi bi-house me-2"></i>Dashboard</h1>
+  <span class="text-muted">{{ today_name }}, {{ now.strftime('%B %d, %Y') }}</span>
+</div>
+
+<!-- Urgent Notices Banner -->
+<div id="urgentNotices">
+{% for notice in urgent_notices %}
+<div class="notice-banner" id="notice-{{ notice.id }}">
+  <div><strong><i class="bi bi-exclamation-triangle-fill me-2"></i>{{ notice.title }}</strong> — {{ notice.body[:150] }}</div>
+  <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+</div>
+{% endfor %}
+</div>
+
+<div class="row g-4" id="noticesFeed">
+  <!-- Today's Schedule -->
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-calendar-event me-2"></i>Today's Schedule</span>
+        <a href="{{ url_for('schedules.personal') }}" class="btn btn-sm btn-primary">Full Schedule</a>
+      </div>
+      <div class="card-body">
+        {% if today_schedules %}
+        <div class="table-wrapper">
+          <table class="table table-sm mb-0">
+            <thead><tr><th>Time</th><th>Subject</th><th>Group</th><th>Space</th></tr></thead>
+            <tbody>
+              {% for s in today_schedules %}
+              <tr>
+                <td><strong>{{ s.time_range }}</strong></td>
+                <td>{{ s.subject }}</td>
+                <td>{{ s.group_name }}</td>
+                <td>{{ s.space.nomenclature }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="empty-state py-4">
+          <i class="bi bi-calendar-check"></i>
+          <h5>No classes today</h5>
+          <p>Enjoy your free time!</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Notices Feed -->
+  <div class="col-lg-5">
+    <div class="card">
+      <div class="card-header"><i class="bi bi-megaphone me-2"></i>Notices</div>
+      <div class="card-body" id="normalNotices">
+        {% if normal_notices %}
+        {% for notice in normal_notices %}
+        <div class="card notice-card mb-3">
+          <div class="card-body">
+            <div class="notice-title">{{ notice.title }}</div>
+            <div class="notice-meta">
+              <i class="bi bi-person me-1"></i>{{ notice.author.full_name }} · {{ notice.created_at.strftime('%b %d, %Y') }}
+            </div>
+            <div class="notice-body">{{ notice.body }}</div>
+          </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="empty-state py-4">
+          <i class="bi bi-megaphone"></i>
+          <h5>No notices</h5>
+          <p>You're all caught up!</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Login — MapSchool{% endblock %}
+{% block body %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon"><i class="bi bi-geo-alt-fill"></i></div>
+      <h2>MapSchool</h2>
+      <p>Sign in to your account</p>
+    </div>
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control", placeholder="your@email.com", autofocus=true) }}
+        {% for e in form.email.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control", placeholder="••••••••") }}
+        {% for e in form.password.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+      <button type="submit" class="btn btn-primary w-100 mb-3">Log In</button>
+      <div class="text-center">
+        <a href="{{ url_for('auth.forgot_password') }}" class="small">Forgot password?</a>
+        <span class="mx-2 text-muted">·</span>
+        <a href="{{ url_for('auth.register') }}" class="small">Create account</a>
+      </div>
+      <hr class="my-3">
+      <div class="text-center">
+        <a href="{{ url_for('applicant.landing') }}" class="small text-muted"><i class="bi bi-arrow-left me-1"></i>Back to Guide</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "admin/layout.html" %}
+{% block title %}{{ title }} — Admin{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="bi bi-door-open me-2"></i>{{ title }}</h1>
+  <a href="{{ url_for('admin.spaces') }}" class="btn btn-sm btn-primary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+</div>
+<div class="card" style="max-width:600px"><div class="card-body">
+  <form method="POST" enctype="multipart/form-data" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="row">
+      <div class="col-6 mb-3">{{ form.name.label(class="form-label") }}{{ form.name(class="form-control") }}{% for e in form.name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>
+      <div class="col-6 mb-3">{{ form.nomenclature.label(class="form-label") }}{{ form.nomenclature(class="form-control") }}{% for e in form.nomenclature.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>
+    </div>
+    <div class="row">
+      <div class="col-6 mb-3">{{ form.building_id.label(class="form-label") }}{{ form.building_id(class="form-select") }}</div>
+      <div class="col-3 mb-3">{{ form.floor.label(class="form-label") }}{{ form.floor(class="form-control") }}</div>
+      <div class="col-3 mb-3">{{ form.type.label(class="form-label") }}{{ form.type(class="form-select") }}</div>
+    </div>
+    <div class="mb-3">{{ form.description.label(class="form-label") }}{{ form.description(class="form-control", rows=2) }}</div>
+    <div class="mb-3">{{ form.location_hint.label(class="form-label") }}{{ form.location_hint(class="form-control") }}</div>
+    <div class="mb-3">{{ form.photo.label(class="form-label") }}{{ form.photo(class="form-control") }}
+      {% if space and space.photo_url %}<div class="mt-2"><img src="{{ url_for('static', filename=space.photo_url) }}" style="max-height:120px;border-radius:8px"></div>{% endif %}
+    </div>
+    <button type="submit" class="btn btn-primary">{{ form.submit.label.text }}</button>
+  </form>
+</div></div>
+{% endblock %}

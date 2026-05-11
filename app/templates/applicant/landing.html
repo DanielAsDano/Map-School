@@ -1,0 +1,61 @@
+{% extends "layout_public.html" %}
+{% block title %}Welcome to MapSchool{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container">
+    <h1>Welcome to MapSchool</h1>
+    <p>Your complete guide to our educational institution. Discover our programs, explore our campus, and start your academic journey today.</p>
+    <div class="mt-4">
+      <a href="{{ url_for('applicant.programs') }}" class="btn btn-accent btn-lg me-2">Explore Programs</a>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg">Student Login</a>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-4" style="color:var(--primary);font-weight:700">Why Choose Us?</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card guide-card">
+          <div class="card-body">
+            <div class="card-icon" style="background:var(--primary)"><i class="bi bi-mortarboard"></i></div>
+            <h5>Academic Excellence</h5>
+            <p class="text-muted">Rigorous curriculum designed to prepare students for real-world challenges with hands-on learning.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card guide-card">
+          <div class="card-body">
+            <div class="card-icon" style="background:var(--accent)"><i class="bi bi-building"></i></div>
+            <h5>Modern Facilities</h5>
+            <p class="text-muted">State-of-the-art laboratories, classrooms, and study spaces equipped with the latest technology.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card guide-card">
+          <div class="card-body">
+            <div class="card-icon" style="background:var(--info)"><i class="bi bi-people"></i></div>
+            <h5>Expert Faculty</h5>
+            <p class="text-muted">Learn from experienced professionals who are passionate about teaching and mentoring students.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5" style="background:#fff">
+  <div class="container text-center">
+    <h2 style="color:var(--primary);font-weight:700" class="mb-3">Ready to Join?</h2>
+    <p class="text-muted mb-4" style="max-width:500px;margin:0 auto">Explore our admission process and discover the programs waiting for you.</p>
+    <a href="{{ url_for('applicant.admission') }}" class="btn btn-primary btn-lg">View Admission Info</a>
+  </div>
+</section>
+
+<footer class="py-4 text-center" style="background:var(--primary);color:rgba(255,255,255,.7);font-size:.85rem">
+  <div class="container">&copy; {{ now.year }} MapSchool. All rights reserved.</div>
+</footer>
+{% endblock %}

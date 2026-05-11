@@ -1,0 +1,26 @@
+{% extends "layout_public.html" %}
+{% block title %}Tips for New Students — MapSchool{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1 style="color:var(--primary);font-weight:700" class="mb-4"><i class="bi bi-lightbulb me-2"></i>Tips for New Students</h1>
+  <div class="row g-4">
+    {% set tips = [
+      {'icon': 'bi-map', 'title': 'Explore the Campus Early', 'text': 'Visit the campus before your first day. Familiarize yourself with building locations, classrooms, labs, and common areas so you feel confident navigating.'},
+      {'icon': 'bi-clock', 'title': 'Manage Your Time', 'text': 'University life demands good time management. Use the MapSchool schedule tool to keep track of your classes and plan study time effectively.'},
+      {'icon': 'bi-people', 'title': 'Connect with Classmates', 'text': 'Form study groups early. Building relationships with peers will help you both academically and socially throughout your studies.'},
+      {'icon': 'bi-book', 'title': 'Use Available Resources', 'text': 'Take advantage of the library, tutoring services, and office hours. Don\'t hesitate to ask for help when you need it.'},
+      {'icon': 'bi-laptop', 'title': 'Stay Organized Digitally', 'text': 'Use MapSchool to check room availability, view your schedule, and stay updated with institutional notices and announcements.'},
+      {'icon': 'bi-heart', 'title': 'Take Care of Yourself', 'text': 'Balance academics with rest, exercise, and social activities. Your well-being is essential for academic success.'}
+    ] %}
+    {% for tip in tips %}
+    <div class="col-md-6">
+      <div class="card guide-card"><div class="card-body">
+        <div class="card-icon" style="background:var(--primary)"><i class="bi {{ tip.icon }}"></i></div>
+        <h5>{{ tip.title }}</h5>
+        <p class="text-muted mb-0">{{ tip.text }}</p>
+      </div></div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

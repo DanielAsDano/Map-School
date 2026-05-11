@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Register — MapSchool{% endblock %}
+{% block body %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon"><i class="bi bi-geo-alt-fill"></i></div>
+      <h2>Create Account</h2>
+      <p>Your email must be pre-authorized by an admin</p>
+    </div>
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="row">
+        <div class="col-6 mb-3">
+          {{ form.first_name.label(class="form-label") }}
+          {{ form.first_name(class="form-control", placeholder="First") }}
+          {% for e in form.first_name.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="col-6 mb-3">
+          {{ form.last_name.label(class="form-label") }}
+          {{ form.last_name(class="form-control", placeholder="Last") }}
+          {% for e in form.last_name.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+        </div>
+      </div>
+      <div class="mb-3">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control", placeholder="your@email.com") }}
+        {% for e in form.email.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        {{ form.role.label(class="form-label") }}
+        {{ form.role(class="form-select") }}
+      </div>
+      <div class="mb-3" id="studentCodeGroup">
+        {{ form.student_code.label(class="form-label") }}
+        {{ form.student_code(class="form-control", placeholder="e.g. 20231234") }}
+      </div>
+      <div class="mb-3" id="groupNameGroup">
+        {{ form.group_name.label(class="form-label") }}
+        {{ form.group_name(class="form-control", placeholder="e.g. 7A") }}
+      </div>
+      <div class="mb-3">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control", placeholder="Min 8 characters") }}
+        {% for e in form.password.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        {{ form.confirm_password.label(class="form-label") }}
+        {{ form.confirm_password(class="form-control", placeholder="Repeat password") }}
+        {% for e in form.confirm_password.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+      <button type="submit" class="btn btn-primary w-100 mb-3">Create Account</button>
+      <div class="text-center">
+        <a href="{{ url_for('auth.login') }}" class="small">Already have an account? Log in</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

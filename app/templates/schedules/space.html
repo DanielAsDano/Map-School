@@ -1,0 +1,24 @@
+{% extends "layout_sidebar.html" %}
+{% from "schedules/_weekly_grid.html" import render_weekly_grid %}
+{% block title %}{{ space.nomenclature }} Schedule — MapSchool{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="bi bi-building me-2"></i>{{ space.nomenclature }} — {{ space.name }}</h1>
+  <a href="{{ url_for('spaces.index') }}" class="btn btn-sm btn-primary"><i class="bi bi-arrow-left me-1"></i>Back to Spaces</a>
+</div>
+
+<div class="row mb-3">
+  <div class="col-auto"><span class="text-muted">Building:</span> <strong>{{ space.building.name }}</strong></div>
+  <div class="col-auto"><span class="text-muted">Floor:</span> <strong>{{ space.floor }}</strong></div>
+  <div class="col-auto"><span class="text-muted">Type:</span> <strong class="text-capitalize">{{ space.type }}</strong></div>
+  {% if space.location_hint %}
+  <div class="col-auto"><span class="text-muted">Location:</span> <strong>{{ space.location_hint }}</strong></div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <div class="card-body" style="overflow-x:auto">
+    {{ render_weekly_grid(grid, schedules) }}
+  </div>
+</div>
+{% endblock %}

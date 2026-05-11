@@ -1,0 +1,27 @@
+{% extends "layout_sidebar.html" %}
+{% from "schedules/_weekly_grid.html" import render_weekly_grid %}
+{% block title %}Group Schedule — MapSchool{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="bi bi-people me-2"></i>Group Schedule</h1>
+</div>
+
+<form method="GET" class="mb-4" style="max-width:300px">
+  <label class="form-label">Select Group</label>
+  <select name="group" class="form-select filter-auto-submit">
+    <option value="">— Choose a group —</option>
+    {% for g in groups %}
+    <option value="{{ g }}" {% if selected_group == g %}selected{% endif %}>{{ g }}</option>
+    {% endfor %}
+  </select>
+</form>
+
+{% if selected_group %}
+<div class="card">
+  <div class="card-header">Schedule for Group {{ selected_group }}</div>
+  <div class="card-body" style="overflow-x:auto">
+    {{ render_weekly_grid(grid, schedules) }}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

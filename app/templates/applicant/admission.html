@@ -1,0 +1,46 @@
+{% extends "layout_public.html" %}
+{% block title %}Admission — MapSchool{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1 style="color:var(--primary);font-weight:700" class="mb-4"><i class="bi bi-clipboard-check me-2"></i>Admission Process</h1>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card"><div class="card-body">
+        <h4 style="color:var(--primary)">Requirements</h4>
+        <ul>
+          <li>Completed high school diploma or equivalent</li>
+          <li>Official transcripts with minimum GPA of 7.0/10</li>
+          <li>Valid government-issued ID (INE or passport)</li>
+          <li>CURP and birth certificate</li>
+          <li>Two recent passport-size photographs</li>
+          <li>Entrance examination score (CENEVAL or institutional exam)</li>
+          <li>Application form completed online</li>
+        </ul>
+        <h4 style="color:var(--primary)" class="mt-4">Process</h4>
+        <ol>
+          <li><strong>Online Application</strong> — Fill out the form on the admissions portal</li>
+          <li><strong>Document Upload</strong> — Submit required documents digitally</li>
+          <li><strong>Entrance Exam</strong> — Schedule and take the admission test</li>
+          <li><strong>Results</strong> — Check your acceptance status online</li>
+          <li><strong>Enrollment</strong> — Complete registration and payment at the campus</li>
+        </ol>
+      </div></div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card" style="background:var(--primary);color:#fff"><div class="card-body">
+        <h4><i class="bi bi-calendar-event me-2"></i>Important Dates</h4>
+        <div class="d-flex justify-content-between border-bottom border-secondary py-2"><span>Application Opens</span><strong>March 1</strong></div>
+        <div class="d-flex justify-content-between border-bottom border-secondary py-2"><span>Application Deadline</span><strong>May 31</strong></div>
+        <div class="d-flex justify-content-between border-bottom border-secondary py-2"><span>Entrance Exam</span><strong>June 15</strong></div>
+        <div class="d-flex justify-content-between border-bottom border-secondary py-2"><span>Results Published</span><strong>July 1</strong></div>
+        <div class="d-flex justify-content-between py-2"><span>Classes Begin</span><strong>August 19</strong></div>
+      </div></div>
+      <div class="card mt-4"><div class="card-body text-center">
+        <h5 style="color:var(--primary)">Already a student?</h5>
+        <p class="text-muted">Access your schedule, spaces, and notices.</p>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-primary">Login to MapSchool</a>
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

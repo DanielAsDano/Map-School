@@ -1,0 +1,38 @@
+{% extends "admin/layout.html" %}
+{% block title %}Authorize Emails — Admin{% endblock %}
+{% block content %}
+<div class="page-header"><h1><i class="bi bi-envelope-check me-2"></i>Authorize Emails</h1></div>
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card"><div class="card-header">Add Emails</div><div class="card-body">
+      <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="mb-3">{{ form.emails.label(class="form-label") }}{{ form.emails(class="form-control") }}
+          <div class="form-text">Enter one email per line.</div>
+          {% for e in form.emails.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary">Authorize</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card"><div class="card-header">Authorized Emails ({{ authorized|length }})</div>
+      <div class="table-wrapper"><table class="table table-hover mb-0">
+        <thead><tr><th>Email</th><th>Added</th><th>By</th><th></th></tr></thead>
+        <tbody>
+          {% for ae in authorized %}
+          <tr>
+            <td>{{ ae.email }}</td>
+            <td>{{ ae.created_at.strftime('%b %d, %Y') }}</td>
+            <td>{{ ae.created_by.full_name if ae.created_by else 'System' }}</td>
+            <td><button class="btn btn-sm btn-danger" data-confirm="Remove {{ ae.email }}?" data-action="{{ url_for('admin.delete_authorized_email', email_id=ae.id) }}"><i class="bi bi-trash"></i></button></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4"><div class="empty-state py-3"><p>No emails authorized yet.</p></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

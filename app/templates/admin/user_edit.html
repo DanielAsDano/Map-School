@@ -1,0 +1,29 @@
+{% extends "admin/layout.html" %}
+{% block title %}Edit User — Admin{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="bi bi-pencil me-2"></i>Edit User: {{ user.full_name }}</h1>
+  <a href="{{ url_for('admin.users') }}" class="btn btn-sm btn-primary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+</div>
+<div class="card" style="max-width:600px">
+  <div class="card-body">
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="row">
+        <div class="col-6 mb-3">{{ form.first_name.label(class="form-label") }}{{ form.first_name(class="form-control") }}{% for e in form.first_name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>
+        <div class="col-6 mb-3">{{ form.last_name.label(class="form-label") }}{{ form.last_name(class="form-control") }}{% for e in form.last_name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>
+      </div>
+      <div class="mb-3"><label class="form-label">Email</label><input class="form-control" value="{{ user.email }}" disabled></div>
+      <div class="row">
+        <div class="col-6 mb-3">{{ form.role.label(class="form-label") }}{{ form.role(class="form-select") }}</div>
+        <div class="col-6 mb-3">{{ form.status.label(class="form-label") }}{{ form.status(class="form-select") }}</div>
+      </div>
+      <div class="row">
+        <div class="col-6 mb-3">{{ form.student_code.label(class="form-label") }}{{ form.student_code(class="form-control") }}</div>
+        <div class="col-6 mb-3">{{ form.group_name.label(class="form-label") }}{{ form.group_name(class="form-control") }}</div>
+      </div>
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

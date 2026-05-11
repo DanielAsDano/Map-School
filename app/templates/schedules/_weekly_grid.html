@@ -1,0 +1,39 @@
+{# Reusable weekly schedule grid macro #}
+{% macro render_weekly_grid(grid, schedules) %}
+{% set hours = range(7, 22) %}
+{% set days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] %}
+
+{% if schedules %}
+<div class="schedule-grid">
+  <!-- Header row -->
+  <div class="grid-header">Time</div>
+  {% for day in days %}
+  <div class="grid-header">{{ day[:3] }}</div>
+  {% endfor %}
+
+  <!-- Time rows -->
+  {% for hour in hours %}
+  <div class="grid-time">{{ '%02d:00'|format(hour) }}</div>
+  {% for day_idx in range(5) %}
+  <div class="grid-cell">
+    {% for s in grid.get(day_idx, []) %}
+    {% if s.start_time.hour == hour %}
+    <div class="schedule-block" title="{{ s.subject }} ({{ s.time_range }})">
+      <div class="block-subject">{{ s.subject }}</div>
+      <div class="block-meta">{{ s.group_name }}{% if s.space %} · {{ s.space.nomenclature }}{% endif %}</div>
+      <div class="block-meta">{{ s.time_range }}</div>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+  {% endfor %}
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state py-5">
+  <i class="bi bi-calendar-x"></i>
+  <h5>No schedule data</h5>
+  <p>No classes are scheduled for this view.</p>
+</div>
+{% endif %}
+{% endmacro %}

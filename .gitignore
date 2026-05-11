@@ -1,0 +1,103 @@
+# ═══════════════════════════════════════════════════════════
+# CREDENTIALS & SENSITIVE DATA — NEVER COMMIT THESE
+# ═══════════════════════════════════════════════════════════
+
+# Environment variables (contains SECRET_KEY, DB passwords, mail credentials)
+.env
+.env.local
+.env.production
+.env.staging
+.env.*.local
+
+# Database files (may contain user data, passwords, PII)
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Flask session / secret files
+*.key
+*.pem
+*.crt
+*.cert
+
+# ═══════════════════════════════════════════════════════════
+# PYTHON
+# ═══════════════════════════════════════════════════════════
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Bytecode / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+dist/
+build/
+*.egg
+*.egg-info/
+*.whl
+*.tar.gz
+
+# Pytest / coverage
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# MyPy / type checking
+.mypy_cache/
+.dmypy.json
+
+# ═══════════════════════════════════════════════════════════
+# IDE & EDITORS
+# ═══════════════════════════════════════════════════════════
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# ═══════════════════════════════════════════════════════════
+# OS FILES
+# ═══════════════════════════════════════════════════════════
+
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ═══════════════════════════════════════════════════════════
+# APPLICATION-SPECIFIC
+# ═══════════════════════════════════════════════════════════
+
+# Uploaded files (may contain user-uploaded content)
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+# Logs (may contain sensitive request data)
+*.log
+logs/
+
+# Flask-Migrate generated versions (optional: uncomment to track)
+# migrations/versions/
+
+# Temporary / scratch files
+*.tmp
+*.bak
+*.orig

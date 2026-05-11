@@ -1,0 +1,33 @@
+{% extends "admin/layout.html" %}
+{% block title %}CSV Upload — Admin{% endblock %}
+{% block content %}
+<div class="page-header"><h1><i class="bi bi-cloud-upload me-2"></i>CSV Schedule Upload</h1></div>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card"><div class="card-header">Upload CSV</div><div class="card-body">
+      <form method="POST" enctype="multipart/form-data" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="mb-3">{{ form.csv_file.label(class="form-label") }}{{ form.csv_file(class="form-control") }}
+          {% for e in form.csv_file.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="mb-3">{{ form.semester.label(class="form-label") }}{{ form.semester(class="form-control", placeholder="e.g. 2026-A") }}</div>
+        <button type="submit" class="btn btn-primary">Upload & Import</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card"><div class="card-header">CSV Format</div><div class="card-body">
+      <p class="small text-muted mb-2">Expected columns (no header required):</p>
+      <code class="d-block bg-light p-3 rounded small">space_nomenclature,day_of_week,start_time,end_time,subject,group,teacher_email</code>
+      <p class="small text-muted mt-3 mb-2">Example:</p>
+      <code class="d-block bg-light p-3 rounded small">E3A01,0,07:00,09:00,Cálculo,7A,teacher@school.edu.mx<br>E3A02,1,09:00,11:00,Física,7B,teacher2@school.edu.mx</code>
+      <ul class="small text-muted mt-3 mb-0">
+        <li><strong>day_of_week</strong>: 0=Monday, 1=Tuesday, ..., 4=Friday</li>
+        <li><strong>Times</strong>: HH:MM format (24h)</li>
+        <li>Teacher email must match an existing user</li>
+        <li>Space nomenclature must match an existing space</li>
+      </ul>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

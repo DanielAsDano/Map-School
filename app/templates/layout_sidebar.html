@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}MapSchool — Sidebar Layout{% endblock %}
+{% block body %}
+<button class="sidebar-toggle" id="sidebarToggle"><i class="bi bi-list"></i></button>
+
+<div class="layout-sidebar">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon"><i class="bi bi-geo-alt-fill"></i></span>
+      MapSchool
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">Main</div>
+      <div class="nav-item">
+        <a href="{{ url_for('notices.dashboard') }}" class="{% if request.endpoint == 'notices.dashboard' %}active{% endif %}">
+          <i class="bi bi-house"></i> Dashboard
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="{{ url_for('spaces.index') }}" class="{% if request.endpoint == 'spaces.index' %}active{% endif %}">
+          <i class="bi bi-building"></i> Spaces
+        </a>
+      </div>
+
+      <div class="nav-section">Schedules</div>
+      <div class="nav-item">
+        <a href="{{ url_for('schedules.personal') }}" class="{% if request.endpoint == 'schedules.personal' %}active{% endif %}">
+          <i class="bi bi-calendar-event"></i> My Schedule
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="{{ url_for('schedules.group') }}" class="{% if request.endpoint == 'schedules.group' %}active{% endif %}">
+          <i class="bi bi-people"></i> Group Schedule
+        </a>
+      </div>
+
+      {% if current_user.is_admin() %}
+      <div class="nav-section">Administration</div>
+      <div class="nav-item">
+        <a href="{{ url_for('admin.dashboard') }}" class="{% if 'admin.' in request.endpoint %}active{% endif %}">
+          <i class="bi bi-gear"></i> Admin Panel
+        </a>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="sidebar-user">
+      <div class="avatar">{{ current_user.first_name[0] }}{{ current_user.last_name[0] }}</div>
+      <div class="user-info">
+        <div class="user-name">{{ current_user.full_name }}</div>
+        <div class="user-role">{{ current_user.role }}</div>
+      </div>
+      <a href="{{ url_for('auth.logout') }}" title="Logout" class="text-white"><i class="bi bi-box-arrow-right"></i></a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

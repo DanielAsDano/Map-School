@@ -1,0 +1,67 @@
+{% extends "admin/layout.html" %}
+{% block title %}Users — Admin{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="bi bi-people me-2"></i>Users</h1>
+</div>
+<form method="GET" class="filters-bar">
+  <div class="form-group" style="flex:2">
+    <label class="form-label">Search</label>
+    <input type="text" name="search" class="form-control form-control-sm" value="{{ search }}" placeholder="Name, email, or code...">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Role</label>
+    <select name="role" class="form-select form-select-sm">
+      <option value="">All</option>
+      <option value="student" {% if role_filter=='student' %}selected{% endif %}>Student</option>
+      <option value="teacher" {% if role_filter=='teacher' %}selected{% endif %}>Teacher</option>
+      <option value="admin" {% if role_filter=='admin' %}selected{% endif %}>Admin</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-select form-select-sm">
+      <option value="">All</option>
+      <option value="active" {% if status_filter=='active' %}selected{% endif %}>Active</option>
+      <option value="inactive" {% if status_filter=='inactive' %}selected{% endif %}>Inactive</option>
+      <option value="deleted" {% if status_filter=='deleted' %}selected{% endif %}>Deleted</option>
+    </select>
+  </div>
+  <div class="form-group"><label class="form-label">&nbsp;</label><button class="btn btn-primary btn-sm d-block">Filter</button></div>
+</form>
+<div class="card">
+  <div class="table-wrapper">
+    <table class="table table-hover mb-0">
+      <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Code</th><th>Group</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for user in users %}
+        <tr>
+          <td>{{ user.id }}</td>
+          <td><strong>{{ user.full_name }}</strong></td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.student_code or '—' }}</td>
+          <td>{{ user.group_name or '—' }}</td>
+          <td><span class="badge-role {{ user.role }}">{{ user.role }}</span></td>
+          <td><span class="badge-status {{ user.status }}">{{ user.status }}</span></td>
+          <td>
+            <a href="{{ url_for('admin.user_edit', user_id=user.id) }}" class="btn btn-sm btn-primary" title="Edit"><i class="bi bi-pencil"></i></a>
+            <button class="btn btn-sm btn-warning" data-confirm="Toggle status for {{ user.full_name }}?" data-action="{{ url_for('admin.user_toggle_status', user_id=user.id) }}" title="Toggle"><i class="bi bi-toggle-on"></i></button>
+            <button class="btn btn-sm btn-danger" data-confirm="Delete {{ user.full_name }}? This is a soft delete." data-action="{{ url_for('admin.user_delete', user_id=user.id) }}" title="Delete"><i class="bi bi-trash"></i></button>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8"><div class="empty-state"><i class="bi bi-people"></i><h5>No users found</h5></div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% if pagination.pages > 1 %}
+<nav class="mt-3"><ul class="pagination justify-content-center">
+  {% for p in pagination.iter_pages() %}
+    {% if p %}<li class="page-item {% if p == pagination.page %}active{% endif %}"><a class="page-link" href="?page={{ p }}&search={{ search }}&role={{ role_filter }}&status={{ status_filter }}">{{ p }}</a></li>
+    {% else %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}
+  {% endfor %}
+</ul></nav>
+{% endif %}
+{% endblock %}

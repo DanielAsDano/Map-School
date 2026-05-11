@@ -1,0 +1,103 @@
+{% extends "layout_sidebar.html" %}
+{% block title %}Spaces — MapSchool{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="bi bi-building me-2"></i>Spaces & Availability</h1>
+</div>
+
+<!-- Filters -->
+<form method="GET" class="filters-bar">
+  <div class="form-group">
+    <label class="form-label">Building</label>
+    <select name="building" class="form-select form-select-sm filter-auto-submit">
+      <option value="">All Buildings</option>
+      {% for b in buildings %}
+      <option value="{{ b.id }}" {% if current_building == b.id %}selected{% endif %}>{{ b.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Floor</label>
+    <select name="floor" class="form-select form-select-sm filter-auto-submit">
+      <option value="">All Floors</option>
+      {% for f in floors %}
+      <option value="{{ f }}" {% if current_floor == f %}selected{% endif %}>Floor {{ f }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Type</label>
+    <select name="type" class="form-select form-select-sm filter-auto-submit">
+      <option value="">All Types</option>
+      <option value="classroom" {% if current_type == 'classroom' %}selected{% endif %}>Classroom</option>
+      <option value="laboratory" {% if current_type == 'laboratory' %}selected{% endif %}>Laboratory</option>
+      <option value="office" {% if current_type == 'office' %}selected{% endif %}>Office</option>
+      <option value="other" {% if current_type == 'other' %}selected{% endif %}>Other</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-select form-select-sm filter-auto-submit">
+      <option value="">All</option>
+      <option value="available" {% if current_status == 'available' %}selected{% endif %}>Available</option>
+      <option value="occupied" {% if current_status == 'occupied' %}selected{% endif %}>Occupied</option>
+    </select>
+  </div>
+</form>
+
+<!-- Spaces Table -->
+<div class="card">
+  <div class="table-wrapper">
+    <table class="table table-hover mb-0" id="spacesTable">
+      <thead>
+        <tr>
+          <th>Nomenclature</th>
+          <th>Name</th>
+          <th>Building</th>
+          <th>Floor</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if spaces %}
+        {% for space in spaces %}
+        <tr>
+          <td><strong>{{ space.nomenclature }}</strong></td>
+          <td>{{ space.name }}</td>
+          <td>{{ space.building.name }}</td>
+          <td>{{ space.floor }}</td>
+          <td><span class="text-capitalize">{{ space.type }}</span></td>
+          <td>
+            {% set status = get_availability(space) %}
+            <span class="badge {% if status == 'available' %}badge-available{% else %}badge-occupied{% endif %}"
+                  data-space-id="{{ space.id }}">
+              {{ 'Available' if status == 'available' else 'Occupied' }}
+            </span>
+          </td>
+          <td>
+            <a href="{{ url_for('schedules.space_schedule', space_id=space.id) }}"
+               class="btn btn-sm btn-primary">
+              <i class="bi bi-calendar3 me-1"></i>Schedule
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr>
+          <td colspan="7">
+            <div class="empty-state">
+              <i class="bi bi-building"></i>
+              <h5>No spaces found</h5>
+              <p>Try adjusting your filters or check back later.</p>
+            </div>
+          </td>
+        </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="text-muted small mt-2"><i class="bi bi-arrow-repeat me-1"></i>Status refreshes automatically every 60 seconds</div>
+{% endblock %}

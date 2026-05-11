@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}MapSchool — Public{% endblock %}
+{% block body %}
+<nav class="navbar navbar-expand-lg navbar-public">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('applicant.landing') }}">
+      <span class="brand-icon"><i class="bi bi-geo-alt-fill"></i></span> MapSchool
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="publicNav">
+      <ul class="navbar-nav ms-auto me-3">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('applicant.landing') }}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('applicant.programs') }}">Programs</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('applicant.admission') }}">Admission</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('applicant.spaces_public') }}">Spaces</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('applicant.tips') }}">Tips</a></li>
+      </ul>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-sm">Login</a>
+    </div>
+  </div>
+</nav>
+{% block content %}{% endblock %}
+{% endblock %}

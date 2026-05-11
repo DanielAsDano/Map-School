@@ -1,0 +1,40 @@
+{% extends "admin/layout.html" %}
+{% block title %}Schedules — Admin{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="bi bi-calendar3 me-2"></i>Schedules</h1>
+  <div>
+    <a href="{{ url_for('admin.schedule_new') }}" class="btn btn-primary btn-sm me-1"><i class="bi bi-plus-lg me-1"></i>New</a>
+    <a href="{{ url_for('admin.schedule_upload') }}" class="btn btn-accent btn-sm"><i class="bi bi-cloud-upload me-1"></i>CSV Upload</a>
+  </div>
+</div>
+<form method="GET" class="filters-bar">
+  <div class="form-group"><label class="form-label">Space</label>
+    <select name="space" class="form-select form-select-sm filter-auto-submit">
+      <option value="">All Spaces</option>
+      {% for s in spaces %}<option value="{{ s.id }}" {% if current_space == s.id %}selected{% endif %}>{{ s.nomenclature }}</option>{% endfor %}
+    </select></div>
+</form>
+<div class="card"><div class="table-wrapper"><table class="table table-hover mb-0">
+  <thead><tr><th>Space</th><th>Day</th><th>Time</th><th>Subject</th><th>Group</th><th>Teacher</th><th>Active</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for s in schedules %}
+    <tr>
+      <td><strong>{{ s.space.nomenclature }}</strong></td><td>{{ s.day_name }}</td><td>{{ s.time_range }}</td>
+      <td>{{ s.subject }}</td><td>{{ s.group_name }}</td><td>{{ s.teacher.full_name if s.teacher else '—' }}</td>
+      <td>{% if s.is_active %}<span class="badge-status active">Yes</span>{% else %}<span class="badge-status inactive">No</span>{% endif %}</td>
+      <td>
+        <a href="{{ url_for('admin.schedule_edit', schedule_id=s.id) }}" class="btn btn-sm btn-primary"><i class="bi bi-pencil"></i></a>
+        <button class="btn btn-sm btn-danger" data-confirm="Delete this schedule entry?" data-action="{{ url_for('admin.schedule_delete', schedule_id=s.id) }}"><i class="bi bi-trash"></i></button>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8"><div class="empty-state"><i class="bi bi-calendar3"></i><h5>No schedules</h5></div></td></tr>
+    {% endfor %}
+  </tbody>
+</table></div></div>
+{% if pagination.pages > 1 %}
+<nav class="mt-3"><ul class="pagination justify-content-center">
+  {% for p in pagination.iter_pages() %}{% if p %}<li class="page-item {% if p == pagination.page %}active{% endif %}"><a class="page-link" href="?page={{ p }}&space={{ current_space or '' }}">{{ p }}</a></li>{% else %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}{% endfor %}
+</ul></nav>{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Admin — MapSchool{% endblock %}
+{% block body %}
+<button class="sidebar-toggle" id="sidebarToggle"><i class="bi bi-list"></i></button>
+<div class="layout-sidebar">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon"><i class="bi bi-geo-alt-fill"></i></span> MapSchool
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">Admin Panel</div>
+      <div class="nav-item"><a href="{{ url_for('admin.dashboard') }}" class="{% if request.endpoint == 'admin.dashboard' %}active{% endif %}"><i class="bi bi-speedometer2"></i> Dashboard</a></div>
+      <div class="nav-item"><a href="{{ url_for('admin.users') }}" class="{% if 'user' in request.endpoint %}active{% endif %}"><i class="bi bi-people"></i> Users</a></div>
+      <div class="nav-item"><a href="{{ url_for('admin.authorize_emails') }}" class="{% if 'email' in request.endpoint %}active{% endif %}"><i class="bi bi-envelope-check"></i> Authorize Emails</a></div>
+      <div class="nav-section">Infrastructure</div>
+      <div class="nav-item"><a href="{{ url_for('admin.buildings') }}" class="{% if 'building' in request.endpoint %}active{% endif %}"><i class="bi bi-buildings"></i> Buildings</a></div>
+      <div class="nav-item"><a href="{{ url_for('admin.spaces') }}" class="{% if 'space' in request.endpoint %}active{% endif %}"><i class="bi bi-door-open"></i> Spaces</a></div>
+      <div class="nav-section">Academic</div>
+      <div class="nav-item"><a href="{{ url_for('admin.schedules') }}" class="{% if 'schedule' in request.endpoint %}active{% endif %}"><i class="bi bi-calendar3"></i> Schedules</a></div>
+      <div class="nav-item"><a href="{{ url_for('admin.schedule_upload') }}" class="{% if 'upload' in request.endpoint %}active{% endif %}"><i class="bi bi-cloud-upload"></i> CSV Upload</a></div>
+      <div class="nav-item"><a href="{{ url_for('admin.notices') }}" class="{% if 'notice' in request.endpoint %}active{% endif %}"><i class="bi bi-megaphone"></i> Notices</a></div>
+      <div class="nav-section">Navigation</div>
+      <div class="nav-item"><a href="{{ url_for('notices.dashboard') }}"><i class="bi bi-house"></i> Main Dashboard</a></div>
+    </div>
+    <div class="sidebar-user">
+      <div class="avatar">{{ current_user.first_name[0] }}{{ current_user.last_name[0] }}</div>
+      <div class="user-info"><div class="user-name">{{ current_user.full_name }}</div><div class="user-role">Admin</div></div>
+      <a href="{{ url_for('auth.logout') }}" class="text-white"><i class="bi bi-box-arrow-right"></i></a>
+    </div>
+  </nav>
+  <main class="main-content">{% block content %}{% endblock %}</main>
+</div>
+{% endblock %}

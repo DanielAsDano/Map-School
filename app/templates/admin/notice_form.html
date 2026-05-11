@@ -1,0 +1,20 @@
+{% extends "admin/layout.html" %}
+{% block title %}{{ title }} — Admin{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="bi bi-megaphone me-2"></i>{{ title }}</h1>
+  <a href="{{ url_for('admin.notices') }}" class="btn btn-sm btn-primary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+</div>
+<div class="card" style="max-width:600px"><div class="card-body">
+  <form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="mb-3">{{ form.title.label(class="form-label") }}{{ form.title(class="form-control") }}{% for e in form.title.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>
+    <div class="mb-3">{{ form.body.label(class="form-label") }}{{ form.body(class="form-control") }}{% for e in form.body.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>
+    <div class="row">
+      <div class="col-6 mb-3">{{ form.priority.label(class="form-label") }}{{ form.priority(class="form-select") }}</div>
+      <div class="col-6 mb-3 d-flex align-items-end">{{ form.is_active(class="form-check-input me-2") }}{{ form.is_active.label(class="form-check-label") }}</div>
+    </div>
+    <button type="submit" class="btn btn-primary">{{ form.submit.label.text }}</button>
+  </form>
+</div></div>
+{% endblock %}
